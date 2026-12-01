@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan Ratiana Torres — Hardware, Automatisation & Conception Mécanique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-linen: #f6f4ef;
+      --bg-warm: #ede7dc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --ocean: #0284c7;
+      --ocean-deep: #0369a1;
+      --ocean-soft: #e0f2fe;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: #fef3c7;
+      --coral: #f97316;
+      --sage: #065f46;
+      --sage-bg: #ecfdf5;
+      --border: rgba(15, 23, 42, 0.09);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-linen);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-announcement {
+      background: linear-gradient(90deg, #0f172a 0%, #0369a1 55%, #d97706 100%);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      letter-spacing: 0.2px;
+    }
+    .top-announcement span {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+      color: #fef08a;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--ocean) 0%, var(--coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-menu { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--ocean); }
+    .pill-cta {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem !important;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      transition: transform 0.2s;
+    }
+    .pill-cta:hover { transform: translateY(-2px); }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 36px 20px 70px; }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.07);
+      margin-bottom: 32px;
+    }
+    @media (max-width: 860px) {
+      .hero-split { grid-template-columns: 1fr; }
+    }
+    .hero-left {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--ocean-soft) 0%, var(--amber-soft) 100%);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      width: fit-content;
+      margin-bottom: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .hero-left h1 {
+      font-size: clamp(2.05rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .hero-left h1 span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0284c7 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-left p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-main {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+      transition: transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-main:hover { transform: translateY(-2px); }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+      transition: transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-amber:hover { transform: translateY(-2px); }
+    .btn-soft {
+      background: var(--bg-linen);
+      color: var(--ink);
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-soft:hover { background: var(--bg-warm); transform: translateY(-2px); }
+
+    .hero-right {
+      background: linear-gradient(145deg, #0f172a 0%, #0284c7 65%, #f59e0b 145%);
+      padding: 36px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .showcase-card {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .showcase-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .showcase-card h3 { font-size: 1.05rem; margin-bottom: 4px; color: #ffffff; }
+    .showcase-card p { font-size: 0.85rem; color: #e0f2fe; }
+    .hero-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .mini-stat {
+      background: rgba(15, 23, 42, 0.48);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .mini-stat strong { display: block; font-size: 1.2rem; color: #fbbf24; }
+    .mini-stat span { font-size: 0.78rem; color: #f1f5f9; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .kpi-box {
+      background: var(--surface);
+      padding: 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-box::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--ocean), var(--amber));
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      margin-bottom: 2px;
+    }
+    .kpi-box span { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+
+    .section-title-wrap {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .section-title-wrap h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+    .section-title-wrap p { color: var(--muted); font-size: 0.98rem; }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: white;
+      border-color: transparent;
+    }
+
+    .project-showcase {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 36px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+    }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .proj-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--coral);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .proj-head h3 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.4px; }
+    .status-tag {
+      background: var(--ocean-soft);
+      color: var(--ocean-deep);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .status-tag.wip { background: var(--amber-soft); color: #92400e; }
+
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tech-pill {
+      background: var(--bg-linen);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+      background: #0f172a;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      color: white;
+    }
+    .arch-node {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .arch-node small {
+      display: block;
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .arch-node strong { font-size: 0.92rem; display: block; margin-bottom: 2px; }
+    .arch-node span { font-size: 0.8rem; color: #cbd5e1; }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .spec-card {
+      background: var(--bg-linen);
+      padding: 22px;
+      border-radius: var(--radius-md);
+    }
+    .spec-card h4 { font-size: 1rem; margin-bottom: 10px; color: var(--ink); }
+    .spec-card ul { padding-left: 18px; font-size: 0.93rem; color: var(--muted); }
+    .spec-card li { margin-bottom: 8px; }
+    .spec-card strong { color: var(--ink); }
+
+    .outcome-bar {
+      background: var(--sage-bg);
+      color: var(--sage);
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+      border: 1px solid #a7f3d0;
+    }
+
+    details.code-drawer {
+      margin-bottom: 22px;
+      background: var(--bg-linen);
+      border-radius: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+    }
+    details.code-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ocean-deep);
+      user-select: none;
+    }
+    details.code-drawer pre {
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .gallery-tile {
+      background: var(--bg-linen);
+      border-radius: 18px;
+      padding: 12px;
+      transition: transform 0.2s;
+    }
+    .gallery-tile:hover { transform: translateY(-3px); }
+    .gallery-tile img, .gallery-tile video {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #0f172a;
+    }
+    .gallery-tile p { font-size: 0.85rem; color: var(--muted); padding: 0 4px; }
+    .gallery-tile strong { color: var(--ink); }
+
+    .pdf-card {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: white;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+    }
+    .pdf-card span {
+      display: inline-block;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+    .pdf-card h5 { font-size: 1.1rem; margin-bottom: 8px; }
+    .pdf-card p { font-size: 0.86rem; color: #e0f2fe; margin-bottom: 16px; }
+    .pdf-card a {
+      background: white;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .pdf-card a:hover { transform: translateY(-2px); }
+
+    .trinity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .trinity-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f6f4ef 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .trinity-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--ocean), var(--coral));
+      color: white;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .trinity-card h5 { font-size: 1.05rem; margin-bottom: 6px; }
+    .trinity-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .skills-bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .skill-tile {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .skill-tile h4 { color: var(--ocean-deep); font-size: 1.05rem; margin-bottom: 8px; }
+    .skill-tile p { font-size: 0.91rem; color: var(--muted); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: white;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      background: var(--bg-linen);
+      border: none;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .contact-row {
+      background: var(--bg-linen);
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .copy-btn {
+      background: var(--ocean);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 48px 20px;
+    }
+    footer strong { color: white; font-size: 1.15rem; }
+    footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="top-announcement">
+    Recherche Contrat d'Apprentissage Ingénieur (36 mois) • <span>4 sem. école / 5 sem. entreprise</span> • Île-de-France
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Jonathan <em>Ratiana Torres</em></a>
+      <div class="nav-menu">
+        <a href="#projets">Réalisations</a>
+        <a href="#confort">Démarche Confort</a>
+        <a href="#cao">CAO & Essais</a>
+        <a href="#competences">Compétences</a>
+        <a href="CV_Jonathan_Ratiana_Torres_esiee-it.pdf" class="pill-cta" target="_blank" rel="noopener noreferrer">Télécharger CV (PDF)</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- HERO SPLIT SCREEN -->
+    <section class="hero-split">
+      <div class="hero-left">
+        <div class="eyebrow">ESIEE-IT Pontoise • Post-Prépa PTSI/PT • 20 ans</div>
+        <h1>Du hardware <span>utile, réactif</span> et conçu pour durer.</h1>
+        <p>
+          Élève-ingénieur passionné par l'automatisation, le hardware PC, l'ergonomie et la conception mécanique.
+          Je passe du schéma électronique et du modèle 3D au prototype complet testé et mesuré en laboratoire.
+        </p>
+        <div class="hero-btns">
+          <a href="CV_Jonathan_Ratiana_Torres_esiee-it.pdf" class="btn-main" target="_blank" rel="noopener noreferrer">Ouvrir mon CV (PDF)</a>
+          <a href="https://www.linkedin.com/in/jonathan-jules-systemes-embarques" class="btn-amber" target="_blank" rel="noopener noreferrer">Mon LinkedIn</a>
+          <button type="button" class="btn-soft" onclick="openContactModal()">Me contacter</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="showcase-card">
+          <img src="950EE9EC-2B78-40DB-80EB-2EBC9065B8R9.png" alt="Prototype Ventirad intelligent boîtier PC">
+          <h3>Prototype Phare : Ventirad Multi-Zones</h3>
+          <p>Régulation thermique PWM sur charge de 200 W avec 3 sondes DHT11 et ventilateur Arctic 120 mm.</p>
+        </div>
+        <div class="hero-badges">
+          <div class="mini-stat">
+            <strong>-40 %</strong>
+            <span>Échauffement réduit</span>
+          </div>
+          <div class="mini-stat">
+            <strong>&lt; 200 ms</strong>
+            <span>Réactivité tracker solaire</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDEAU CHIFFRES CLÉS -->
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <strong>36 mois</strong>
+        <span>Contrat d'apprentissage (4 sem. / 5 sem.)</span>
+      </div>
+      <div class="kpi-box">
+        <strong>4 ans</strong>
+        <span>Pratique CAO 3D sous SolidWorks</span>
+      </div>
+      <div class="kpi-box">
+        <strong>293 pts</strong>
+        <span>Mesures thermiques analysées en CSV</span>
+      </div>
+      <div class="kpi-box">
+        <strong>A à Z</strong>
+        <span>De la 3D & du circuit jusqu'au code C/Python</span>
+      </div>
+    </div>
+
+    <!-- SECTION PROJETS -->
+    <div class="section-title-wrap" id="projets">
+      <h2>Projets & Prototypes Réalisés</h2>
+      <p>Chaque réalisation associe architecture matérielle, programmation et validation expérimentale.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-pill active" onclick="filterProjects('all', this)">Tous les projets (4)</button>
+      <button class="filter-pill" onclick="filterProjects('hardware', this)">Hardware & PWM</button>
+      <button class="filter-pill" onclick="filterProjects('software', this)">Software & Confort</button>
+      <button class="filter-pill" onclick="filterProjects('cao', this)">CAO & Automatique</button>
+    </div>
+
+    <!-- PROJET 1 : VENTIRAD -->
+    <article class="project-showcase" data-category="hardware">
+      <div class="proj-head">
+        <div>
+          <span class="proj-kicker">01 • Thermique, Hardware PC & Embarqué</span>
+          <h3>Ventirad intelligent à régulation multi-zones</h3>
+        </div>
+        <span class="status-tag">2025 – 2026 • Projet TIPE</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">C / C++ (Arduino UNO)</span>
+        <span class="tech-pill">Signal PWM (D9)</span>
+        <span class="tech-pill">3× Capteurs DHT11</span>
+        <span class="tech-pill">Ventilateur Arctic 120 mm (4 pins)</span>
+        <span class="tech-pill">Charge chauffante 200 W</span>
+        <span class="tech-pill">Écran LCD 16×2</span>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node">
+          <small>1. Acquisition (3 zones)</small>
+          <strong>3× Sondes DHT11</strong>
+          <span>Extérieur (ambiant), boîtier interne & contact résistance 200 W</span>
+        </div>
+        <div class="arch-node">
+          <small>2. Traitement & Loi C++</small>
+          <strong>Arduino UNO</strong>
+          <span>Comparaison seuil 45 °C & calcul du rapport cyclique PWM</span>
+        </div>
+        <div class="arch-node">
+          <small>3. Puissance & Actionneur</small>
+          <strong>Ventilateur Arctic 12 V</strong>
+          <span>Pilotage broche D9 + alimentation externe avec masse commune (GND)</span>
+        </div>
+        <div class="arch-node">
+          <small>4. Télémétrie & Mesure</small>
+          <strong>LCD 16×2 + Export CSV</strong>
+          <span>Affichage temps réel & analyse de 293 points sous Python</span>
+        </div>
+      </div>
+
+      <div class="two-cols">
+        <div class="spec-card">
+          <h4>Architecture Matérielle & Thermique</h4>
+          <ul>
+            <li><strong>Objectif produit :</strong> Automatiser la ventilation d'un PC gaming selon la chaleur réelle pour éviter la surchauffe et limiter le bruit à faible charge.</li>
+            <li><strong>Simulation de charge CPU :</strong> Résistance chauffante de <strong>200 W</strong> instrumentée au contact pour reproduire la montée thermique d'un processeur.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h4>Loi de Commande & Métrologie</h4>
+          <ul>
+            <li><strong>Pilotage PWM :</strong> Variation par paliers du rapport cyclique (0 %, 67 %, 75 %, 83 %, 92 %, 100 %) dès franchissement du seuil de 45 °C.</li>
+            <li><strong>Validation aéraulique :</strong> Comparaison boîtier fermé vs ouvert prouvant la canalisation du flux d'air.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="outcome-bar">
+        Résultat validé : Stabilisation thermique à 47,5 °C en boîtier fermé (-40 % d'échauffement sur 200 W) — Pistes V2 : régulateur PID, sondes DS18B20 et PCB routé sous KiCad.
+      </div>
+      <details class="code-drawer">
+        <summary>Voir l'extrait de la loi de commande PWM (C++ / Arduino)</summary>
+        <pre><code>// Régulation thermique PWM par paliers (Broche D9 - Ventilateur Arctic 4 pins)
+int dutyCycle = 0;
+if (tempSource >= 45.0) {
+  if      (tempSource < 46.5) dutyCycle = 170; // 67 %
+  else if (tempSource < 48.0) dutyCycle = 191; // 75 %
+  else if (tempSource < 49.5) dutyCycle = 212; // 83 %
+  else if (tempSource < 51.0) dutyCycle = 235; // 92 %
+  else                        dutyCycle = 255; // 100 %
+}
+analogWrite(PIN_PWM, dutyCycle);</code></pre>
+      </details>
+      <div class="gallery-grid">
+        <div class="gallery-tile">
+          <img src="950EE9EC-2B78-40DB-80EB-2EBC9065B8R9.png" alt="Boîtier PC modifié avec ventilateur Arctic et Arduino">
+          <p><strong>Intégration boîtier PC :</strong> Ventilateur Arctic 120 mm, résistance 200 W, 3 sondes DHT11 et Arduino.</p>
+        </div>
+        <div class="gallery-tile">
+          <img src="20AB37E7-3EB1-4F93-B980-E5CA9F0924A1.JPG" alt="Banc d'essai électronique sur table">
+          <p><strong>Banc de mise au point :</strong> Câblage sur breadboard, écran LCD 16×2 et générateur 12 V.</p>
+        </div>
+        <div class="gallery-tile">
+          <video controls muted preload="metadata">
+            <source src="IMG_6475.mp4" type="video/mp4">
+          </video>
+          <p><strong>Vidéo d'essai 1 (muette) :</strong> Pilotage PWM du ventilateur 4 broches sur alimentation stabilisée.</p>
+        </div>
+        <div class="gallery-tile">
+          <video controls muted preload="metadata">
+            <source src="IMG_6300.mp4" type="video/mp4">
+          </video>
+          <p><strong>Vidéo d'essai 2 (muette) :</strong> Validation expérimentale du système de refroidissement en fonctionnement.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJET 2 : TRACKER SOLAIRE -->
+    <article class="project-showcase" data-category="hardware">
+      <div class="proj-head">
+        <div>
+          <span class="proj-kicker">02 • Automatisation & Énergie Solaire</span>
+          <h3>Panneau solaire automatisé (Tracker mono-axe)</h3>
+        </div>
+        <span class="status-tag">2024 – 2025</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">C / C++ (Arduino UNO)</span>
+        <span class="tech-pill">Double pont diviseur LDR (A0 / A1)</span>
+        <span class="tech-pill">Servomoteur PWM (D8)</span>
+        <span class="tech-pill">Asservissement différentiel</span>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node">
+          <small>1. Capteurs Optiques</small>
+          <strong>2× Photorésistances LDR</strong>
+          <span>Montage en pont diviseur sur entrées analogiques A0 & A1</span>
+        </div>
+        <div class="arch-node">
+          <small>2. Traitement Différentiel</small>
+          <strong>Arduino UNO (C++)</strong>
+          <span>Comparaison gauche/droite & calcul de l'angle cible (0°–180°)</span>
+        </div>
+        <div class="arch-node">
+          <small>3. Actionneur Mécanique</small>
+          <strong>Servomoteur PWM (D8)</strong>
+          <span>Orientation continue du support vers le flux lumineux maximal</span>
+        </div>
+      </div>
+
+      <div class="two-cols">
+        <div class="spec-card">
+          <h4>Chaîne d'Acquisition Optique</h4>
+          <ul>
+            <li><strong>Objectif :</strong> Maximiser le rendement énergétique d'un panneau photovoltaïque en orientant automatiquement sa surface vers la source lumineuse la plus intense.</li>
+            <li><strong>Capteurs :</strong> Deux photorésistances (LDR gauche et droite) montées en pont diviseur sur les entrées analogiques <code>A0</code> et <code>A1</code>.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h4>Boucle de Poursuite & Stabilité</h4>
+          <ul>
+            <li><strong>Actionnement :</strong> Comparaison différentielle en continu et commande d'un servomoteur sur la broche <code>D8</code> (course 0°–180°, neutre à 90°).</li>
+            <li><strong>Amélioration V2 :</strong> Ajout d'une zone morte logicielle (hystérésis) pour supprimer les micro-oscillations à l'équilibre.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="outcome-bar">
+        Résultat validé : Temps de réponse inférieur à 200 ms lors d'un déplacement lumineux et gain mesuré de +25 % d'exposition solaire.
+      </div>
+      <details class="code-drawer">
+        <summary>Voir le code C++ d'asservissement différentiel (Arduino)</summary>
+        <pre><code>#include &lt;Servo.h&gt;
+Servo myServo;
+int iRotationServo = 90;
+
+void loop() {
+  int ldrGauche = analogRead(A0);
+  int ldrDroite = analogRead(A1);
+
+  if (ldrGauche &gt; ldrDroite &amp;&amp; iRotationServo &lt; 180) {
+    myServo.write(++iRotationServo);
+  } else if (ldrGauche &lt; ldrDroite &amp;&amp; iRotationServo &gt; 0) {
+    myServo.write(--iRotationServo);
+  }
+  delay(100);
+}</code></pre>
+      </details>
+      <div class="gallery-grid">
+        <div class="gallery-tile">
+          <video controls muted preload="metadata">
+            <source src="Enregistrement 2026-12-01 120143.mp4" type="video/mp4">
+          </video>
+          <p><strong>Simulation & fonctionnement (muette) :</strong> Démonstration de la poursuite solaire automatisée.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJET 3 : PROJET CONFORT -->
+    <article class="project-showcase" id="confort" data-category="software">
+      <div class="proj-head">
+        <div>
+          <span class="proj-kicker">03 • DA Confort, Ergonomie Hardware & Backend Python</span>
+          <h3>Projet Confort — Diagnostic & Recommandation de Setup PC</h3>
+        </div>
+        <span class="status-tag wip">En construction • Architecture V1</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">Python 3 & FastAPI</span>
+        <span class="tech-pill">SQLAlchemy / SQLite</span>
+        <span class="tech-pill">Ergonomie (RTINGS / CDC-NIOSH)</span>
+        <span class="tech-pill">IA locale (Ollama)</span>
+      </div>
+      <div class="two-cols">
+        <div class="spec-card">
+          <h4>La Vision "Confort" Appliquée au Hardware</h4>
+          <ul>
+            <li><strong>Pourquoi ce projet :</strong> Les comparateurs tech notent les périphériques (souris, claviers, écrans, casques) sans tenir compte de la morphologie ni du bien-être sur la durée.</li>
+            <li><strong>Moteur déterministe (FastAPI + SQLite) :</strong> Croisement entre la taille de main (protocole RTINGS), le type de prise (<em>palm, claw, fingertip</em>), le budget et l'usage pour recommander l'équipement adapté.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h4>Architecture Technique & Confidentialité</h4>
+          <ul>
+            <li><strong>Base relationnelle structurée :</strong> Tables <code>Produit</code> (spécifications techniques, ergonomie, indice de durabilité) et <code>ProfilArchetype</code>.</li>
+            <li><strong>IA hors ligne uniquement :</strong> Utilisation d'un modèle local (Ollama) en arrière-plan pour normaliser les fiches techniques, sans dépendance cloud en direct.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trinity-grid">
+        <div class="trinity-card">
+          <span class="trinity-badge">Pilier 01 • Physique</span>
+          <h5>Confort Ergonomique</h5>
+          <p>Adéquation anthropométrique (longueur de main en cm, posture, poids) basée sur les protocoles RTINGS et CDC/NIOSH pour éviter toute fatigue sur 4h à 12h d'usage.</p>
+        </div>
+        <div class="trinity-card">
+          <span class="trinity-badge">Pilier 02 • Visuel</span>
+          <h5>Confort Sensoriel & Setup</h5>
+          <p>Harmonie esthétique, éclairage apaisant et intégration cohérente dans l'espace de travail (approche <em>MyDreamSetup</em>).</p>
+        </div>
+        <div class="trinity-card">
+          <span class="trinity-badge">Pilier 03 • Technique</span>
+          <h5>Tranquillité & Durabilité</h5>
+          <p>Fiabilité logicielle, autonomie, latence maîtrisée et indice de réparabilité européen pour un équipement durable sans prise de tête.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJET 4 : CAO & ESSAIS -->
+    <article class="project-showcase" id="cao" data-category="cao">
+      <div class="proj-head">
+        <div>
+          <span class="proj-kicker">04 • Conception 3D, Simulation & Laboratoire</span>
+          <h3>CAO Mécanique, Automatique & Bancs d'Essais</h3>
+        </div>
+        <span class="status-tag">2024 – 2026 • CPGE PT</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">SolidWorks / Méca3D</span>
+        <span class="tech-pill">Scilab / Xcos</span>
+        <span class="tech-pill">Asservissement Boucle Fermée</span>
+        <span class="tech-pill">Oscilloscope & GBF</span>
+        <span class="tech-pill">Diagrammes de Bode</span>
+      </div>
+      <div class="two-cols">
+        <div class="spec-card">
+          <h4>Conception 3D & Corrélation Cinématique</h4>
+          <ul>
+            <li><strong>Préhenseur robotisé (SolidWorks / Méca3D) :</strong> Modélisation 3D complète et étude cinématique d'une pince mécanique à biellettes motorisée. Superposition et validation de la loi d'écartement des doigts (modèle théorique vs simulation Méca3D).</li>
+            <li><strong>Conception mécanique :</strong> Étude d'assemblages et de liaisons (dont bride hydraulique) sous SolidWorks.</li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <h4>Automatique & Essais sur Systèmes Réels</h4>
+          <ul>
+            <li><strong>Presse à injection plastique (Scilab / Xcos) :</strong> Modélisation en boucle fermée (1er et 2e ordre) et étude paramétrique de l'influence du gain K sur la rapidité, l'erreur statique et la stabilité.</li>
+            <li><strong>Bancs d'essais en équipe :</strong> Mesures temporelles et fréquentielles (oscilloscope, GBF, Bode, LatisPro) sur robot humanoïde NAO et porte-charge pour quantifier les écarts modèle/réel.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-tile">
+          <img src="Capture d'écran 2024-12-03 212806.png" alt="Modélisation 3D SolidWorks d'une pince robotisée">
+          <p><strong>CAO SolidWorks :</strong> Assemblage complet et cinématique du préhenseur à biellettes motorisé.</p>
+        </div>
+        <div class="gallery-tile">
+          <img src="Capture d'écran 2024-12-03 214357.png" alt="Courbe Méca3D vs modèle théorique">
+          <p><strong>Validation Méca3D :</strong> Superposition entre simulation numérique et loi cinématique théorique.</p>
+        </div>
+        <div class="pdf-card">
+          <div>
+            <span>DOSSIER TECHNIQUE • PDF</span>
+            <h5>Étude d'Asservissement : Presse à Injection Plastique</h5>
+            <p>Modélisation sous Scilab / Xcos, analyse des réponses indicielles, étude de stabilité et influence du gain en boucle fermée.</p>
+          </div>
+          <a href="Compte rendu du TP3 SII INJECTION PLASTIC 10.pdf" target="_blank" rel="noopener noreferrer">Consulter le compte rendu (PDF)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- COMPÉTENCES -->
+    <div class="section-title-wrap" id="competences" style="margin-top: 60px;">
+      <h2>Compétences Techniques</h2>
+      <p>Une boîte à outils polyvalente pour relier la mécanique, l'électronique et le logiciel.</p>
+    </div>
+
+    <div class="skills-bento">
+      <div class="skill-tile">
+        <h4>Électronique & Embarqué</h4>
+        <p>Architecture microcontrôleurs (Arduino, bases STM32 / FreeRTOS), signaux PWM, bus I2C, interfaces de puissance, routage PCB sous <strong>KiCad</strong>.</p>
+      </div>
+      <div class="skill-tile">
+        <h4>Conception Mécanique</h4>
+        <p>Modélisation 3D, études cinématiques (Méca3D) et mise en plan sous <strong>SolidWorks</strong> (4 ans de pratique), prototypage hardware.</p>
+      </div>
+      <div class="skill-tile">
+        <h4>Programmation & Automatique</h4>
+        <p>Langages <strong>C / C++</strong>, <strong>Python</strong> (FastAPI, SQLite, traitement CSV), modélisation et asservissement sous <strong>Scilab / Xcos</strong>.</p>
+      </div>
+      <div class="skill-tile">
+        <h4>Mesures & Bancs d'Essais</h4>
+        <p>Oscilloscope numérique, GBF, multimètre, alimentation stabilisée, acquisition LatisPro, analyse fréquentielle (diagrammes de Bode).</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FENÊTRE MODALE CONTACT -->
+  <div class="modal-backdrop" id="contactModal" onclick="closeContactModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeContactModal()">✕</button>
+      <h3 style="font-size: 1.4rem; margin-bottom: 6px;">Me contacter directement</h3>
+      <p style="font-size: 0.9rem; color: var(--muted);">Disponible pour un échange téléphonique ou un entretien en Île-de-France.</p>
+      <div class="contact-row">
+        <div>
+          <small style="display:block; color:var(--muted); font-weight:700;">E-mail</small>
+          <strong id="emailText">jonathan.julestorres@gmail.com</strong>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyText('jonathan.julestorres@gmail.com', this)">Copier</button>
+      </div>
+      <div class="contact-row">
+        <div>
+          <small style="display:block; color:var(--muted); font-weight:700;">Téléphone</small>
+          <strong id="phoneText">06 52 35 06 87</strong>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyText('06 52 35 06 87', this)">Copier</button>
+      </div>
+      <div style="margin-top: 16px; display: flex; gap: 10px;">
+        <a href="mailto:jonathan.julestorres@gmail.com?subject=Opportunit%C3%A9%20Apprentissage%20Ing%C3%A9nieur" class="btn-main" style="flex:1; text-align:center;">Ouvrir Messagerie</a>
+        <a href="https://www.linkedin.com/in/jonathan-jules-systemes-embarques" target="_blank" rel="noopener noreferrer" class="btn-amber" style="flex:1; text-align:center;">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Jonathan Ratiana Torres</strong>
+    <p style="margin: 8px 0;">Apprenti Ingénieur Hardware, Automatisation & Conception Mécanique (36 mois)</p>
+    <p>Île-de-France • 06 52 35 06 87 • <a href="mailto:jonathan.julestorres@gmail.com">jonathan.julestorres@gmail.com</a></p>
+  </footer>
+
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-showcase').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openContactModal() {
+      document.getElementById('contactModal').classList.add('open');
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('open');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Copié !';
+      setTimeout(() => btn.textContent = old, 1800);
+    }
+  </script>
+
+</body>
+</html>
